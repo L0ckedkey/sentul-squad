@@ -1,0 +1,26 @@
+name: sentul-squad
+
+services:
+  app:
+    image: ${IMAGE:-sentul-squad:local}
+    build: .
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:${HOST_PORT:-3010}:3000"   # Cloudflare Tunnel -> http://localhost:3010
+    environment:
+      APP_NAME: Sentul Squad
+      APP_TZ: Asia/Jakarta
+      RACE_NAME: Lintas Sentul 2027
+      RACE_CATEGORY: 15K
+      RACE_DATE: "2027-01-16"
+      RACE_START: "05:30"
+      RACE_DISTANCE_KM: "15"
+      RACE_GAIN_M: "900"
+      RACE_COT_HOURS: "6"
+      TRAINING_START: "2026-12-07"
+      WEEKLY_TARGET: "3"
+    volumes:
+      - sentul-data:/data
+
+volumes:
+  sentul-data:

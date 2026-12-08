@@ -1,0 +1,73 @@
+:root {
+  --forest: #14361f;
+  --forest-2: #1f4d2c;
+  --lime: #9be15d;
+  --bib: #fffdf6;
+}
+
+body { background: light-dark(#f4f6f1, #111512); }
+.num { font-family: 'Barlow Condensed', Inter, sans-serif; font-variant-numeric: tabular-nums; }
+
+/* ---------- header / race bib ---------- */
+.topbar { background: var(--forest); color: #fff; border-bottom: 0 !important; }
+.topbar a { color: inherit; }
+.navlink { color: rgba(255, 255, 255, .75); text-decoration: none; font-weight: 600; padding: 8px 12px; border-radius: 8px; font-size: 15px; }
+.navlink:hover { color: #fff; background: rgba(255, 255, 255, .08); }
+.navlink.active { color: var(--forest); background: var(--lime); }
+
+.bib {
+  background: var(--bib); color: #1b1b1b; border-radius: 14px; position: relative;
+  box-shadow: 0 1px 0 rgba(0, 0, 0, .08), 0 10px 30px -12px rgba(20, 54, 31, .5);
+}
+.bib::before, .bib::after {
+  content: ''; position: absolute; top: 12px; width: 10px; height: 10px; border-radius: 50%;
+  background: light-dark(#f4f6f1, #111512); box-shadow: inset 0 1px 2px rgba(0, 0, 0, .25);
+}
+.bib::before { left: 12px; } .bib::after { right: 12px; }
+.bib-days { font-family: 'Barlow Condensed'; font-weight: 800; font-size: 76px; line-height: .9; letter-spacing: -1px; }
+
+/* ---------- calendar ---------- */
+.cal { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 6px; }
+.cal-head { font-size: 12px; font-weight: 600; color: var(--mantine-color-dimmed); text-align: center; padding-bottom: 2px; }
+.cal-cell {
+  min-height: 108px; border-radius: 10px; padding: 6px; text-align: left; cursor: pointer;
+  border: 1px solid light-dark(#e3e7df, #262c27); background: light-dark(#fff, #181d19);
+  display: flex; flex-direction: column; gap: 4px; transition: border-color .15s, transform .15s;
+  font: inherit; color: inherit;
+}
+.cal-cell:hover { border-color: var(--mantine-color-jungle-5); }
+.cal-cell:focus-visible { outline: 2px solid var(--mantine-color-jungle-5); outline-offset: 2px; }
+.cal-cell.out { opacity: .38; }
+.cal-cell.today { border-color: var(--mantine-color-jungle-6); box-shadow: inset 0 0 0 1px var(--mantine-color-jungle-6); }
+.cal-cell.race { background: var(--forest); color: #fff; border-color: var(--forest); }
+.cal-cell.past-empty { background: light-dark(#fafbf8, #151916); }
+.cal-day { font-family: 'Barlow Condensed'; font-weight: 700; font-size: 18px; line-height: 1; }
+.chip-row { display: flex; align-items: center; gap: 4px; font-size: 12px; line-height: 1.2; min-width: 0; }
+.chip-dot { width: 18px; height: 18px; border-radius: 50%; color: #fff; display: grid; place-items: center; font-size: 9px; font-weight: 700; flex: none; }
+.chip-text { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.dots { display: flex; flex-wrap: wrap; gap: 3px; }
+.dot { width: 9px; height: 9px; border-radius: 50%; }
+
+@media (max-width: 700px) {
+  .cal { gap: 3px; }
+  .cal-cell { min-height: 58px; padding: 4px; border-radius: 8px; }
+  .cal-day { font-size: 15px; }
+  .chip-row { display: none; }
+}
+@media (min-width: 701px) { .dots { display: none; } }
+
+/* ---------- mountain ---------- */
+.mtn svg { display: block; width: 100%; height: auto; }
+
+/* ---------- badges ---------- */
+.badge-tile { border-radius: 14px; padding: 14px 10px; text-align: center; border: 1px solid light-dark(#e3e7df, #262c27); }
+.badge-tile.locked { opacity: .45; filter: grayscale(1); }
+.badge-icon { width: 52px; height: 52px; border-radius: 50%; display: grid; place-items: center; margin: 0 auto 8px; background: var(--forest); color: var(--lime); }
+
+/* ---------- login ---------- */
+.hero { background: var(--forest); color: #fff; position: relative; overflow: hidden; min-height: 100vh; }
+.hero-ridges { position: absolute; inset: auto 0 0 0; width: 100%; height: 46%; }
+.hero .login-card { color: var(--mantine-color-text); }
+.hero-title { font-family: 'Barlow Condensed'; font-weight: 800; font-size: clamp(44px, 8vw, 88px); line-height: .92; letter-spacing: -1px; }
+
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
